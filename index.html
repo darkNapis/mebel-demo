@@ -46,7 +46,7 @@ header>a{font-size:28px;font-weight:600;letter-spacing:-.04em}header>a:hover{tex
 .tabs{display:flex;flex-wrap:wrap;gap:4px 26px;align-items:center;margin-bottom:22px}.tabs button{font-size:20px;font-weight:600;color:#777a7e;min-height:44px}.tabs [aria-pressed=true]{color:var(--ink)}.tabs a{margin-left:auto}
 .ed{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));background:var(--tile)}.ed>img{height:100%;object-fit:cover;max-height:640px}.ed form{padding:clamp(24px,4vw,60px);display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-content:center}.ed form>*{grid-column:1/-1}.ed form>.t{grid-column:auto}
 </style>
-<section class="hero"><img src="https://images.pexels.com/photos/1866149/pexels-photo-1866149.jpeg?auto=compress&cs=tinysrgb&w=2000" alt="Кожен тросед на сонце"><div><h1>Намести го домот, парче по парче</h1><p>Избери онлајн, плати при достава.</p><a class="go" href="#dnevna">Дневна соба</a></div></section>
+<section class="hero"><img src="https://images.pexels.com/photos/1866149/pexels-photo-1866149.jpeg?auto=compress&cs=tinysrgb&w=2000" alt="Кожен тросед на сонце"><div><h1>Намести го домот, парче по парче</h1><p>Избери онлајн, плати при достава.</p><a class="go" href="#site">Види ги сите производи</a></div></section>
 <section class="band"><h2>Купувај по простор</h2><div class="row rooms" id="rooms"></div></section>
 <p class="band say"><span>Не мора цел сет. Почни од столицата што ја седиш секој ден.</span> Другото ќе дојде само.</p>
 <section class="band"><div class="tabs" id="tabs"></div><div class="grid" id="best"></div></section>
@@ -62,7 +62,7 @@ header>a{font-size:28px;font-weight:600;letter-spacing:-.04em}header>a:hover{tex
 s{white-space:nowrap;color:var(--mute);margin-left:6px}.st{display:inline-block;background:var(--tile);font-size:13px;padding:2px 8px;margin-top:8px}
 .fill{background:#fff}
 </style>
-<div id="list" hidden><div class="crumb" id="lc"></div><h1 id="lh" style="padding:0 var(--g)"></h1><div class="fil" id="fil"><button class="go o" id="fb" aria-expanded="false">Филтри</button><label><input id="stk" type="checkbox">На залиха</label><label>Материјал<select id="mat"></select></label><label>Цена<select id="max"><option value="99999">Сите</option><option value="10000">до 10.000</option><option value="20000">до 20.000</option><option value="30000">до 30.000</option></select></label><span id="num" class="mute" role="status"></span><label>Подреди<select id="sort"><option value="">Препорачано</option><option value="up">Најниска цена</option><option value="dn">Највисока цена</option></select></label></div><div class="grid" id="grid"></div></div>
+<div id="list" hidden><div class="crumb" id="lc"></div><h1 id="lh" style="padding:0 var(--g)"></h1><div class="fil" id="fil"><button class="go o" id="fb" aria-expanded="false">Филтри</button><label><input id="stk" type="checkbox">На залиха</label><label>Материјал<select id="mat"></select></label><label>Цена<select id="max"><option value="99999">Сите</option><option value="10000">до 10.000</option><option value="20000">до 20.000</option><option value="30000">до 30.000</option></select></label><label>Ширина до, cm<input id="fw" inputmode="numeric" maxlength="3" placeholder="200"></label><span id="num" class="mute" role="status"></span><label>Подреди<select id="sort"><option value="">Препорачано</option><option value="up">Најниска цена</option><option value="dn">Највисока цена</option></select></label></div><div class="grid" id="grid"></div></div>
 
 <style>
 .pd{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr);gap:clamp(24px,4vw,58px);padding:0 var(--g) 60px;align-items:start}@media(max-width:860px){.pd{grid-template-columns:minmax(0,1fr)}}
@@ -84,6 +84,10 @@ dialog{border:0;padding:0;color:var(--ink);background:#fff;width:min(500px,100%)
 </style>
 <footer class="band"><div><b>Купувај</b><span id="fn1"></span></div><div><b>Помош</b><br>Достава по градови<br>Монтажа по избор<br>Плаќање при достава</div><div><b>Салон</b><br>ул. Пример 12, Скопје<br>Пон–саб, 10–20 часот</div><div><b>Контакт</b><br>Телефон и Viber: 070 555 123<br>info@namesti.example</div><p>Пример за дизајн. Името, производите, цените и контактите се измислени, а фотографиите се од Pexels.</p></footer>
 <style>
+.vb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7}
+.fil input#fw{width:76px;min-height:38px;margin:0;padding:4px 8px}
+.fit input{max-width:220px;display:block}#fo a{text-decoration:underline;text-underline-offset:4px;white-space:nowrap}#fo b{font-weight:600}
+.wl{margin:16px 0 10px;display:grid;gap:4px}.wl div{height:12px;border:1.5px solid var(--ink);border-width:0 1.5px 1.5px;height:26px}.wl div+div{background:#dfe9e4;border:0;height:34px;display:flex;align-items:center;padding-left:8px}.wl div.no{background:#f3d9d3}.wl small{font-size:13px;white-space:nowrap;padding-left:6px}
 #fb{display:none}
 @media(max-width:640px){
 .band{padding-block:34px}.hero img{height:58vw}.hero div{padding-top:18px}.hero h1{font-size:30px}.hero p{font-size:16px;margin:6px 0 14px}
@@ -142,16 +146,18 @@ SYN=[[/тросед|гарнитура/i,'кауч софа гарнитура �
 idx=new Map(P.map(p=>[p.id,norm([p.n,p.c,p.m,p.col,...SYN.filter(s=>s[0].test(p.n)).map(s=>s[1])].join(' ')).split(/[^a-z0-9]+/).filter(Boolean)])),
 near=(a,b)=>{let i=0,j=0,e=0;while(i<a.length&&j<b.length){if(a[i]==b[j]){i++;j++;continue}if(++e>1)return false;if(a.length>b.length)i++;else if(a.length<b.length)j++;else{i++;j++}}return e+(a.length-i)+(b.length-j)<=1},
 hit=(p,q)=>norm(q).split(/[^a-z0-9]+/).filter(Boolean).every(t=>idx.get(p.id).some(w=>w.startsWith(t)||t.length>3&&w.includes(t)||t.length>3&&t[0]==w[0]&&near(t,w)));
-function list(h){const c=C.find(c=>c[0]==h),q=$('q').value.trim(),m=$('mat').value,o=$('sort').value;
+function list(h){const c=C.find(c=>c[0]==h),q=$('q').value.trim(),m=$('mat').value,o=$('sort').value,w=+$('fw').value||0;
  $('lh').textContent=c?c[2]:h=='akcija'?'Акција':h=='zaliha'?'На залиха':q?'Резултати':'Сите производи';$('lc').innerHTML='<a href="#pocetna">Почетна</a><b></b>';$('lc').lastChild.textContent=$('lh').textContent;
- const L=P.filter(p=>(!c||p.c==c[1])&&hit(p,q)&&(h!='akcija'||p.o)&&(h!='zaliha'&&!$('stk').checked||stock(p))&&(!m||p.m==m)&&p.p<=+$('max').value);
- if(o)L.sort((a,b)=>o=='up'?a.p-b.p:b.p-a.p);const k=[$('stk').checked,m,$('max').value!='99999',o].filter(Boolean).length;$('fb').textContent=k?`Филтри (${k})`:'Филтри';$('num').textContent=L.length?`Производи: ${L.length}`:(q?`Нема резултат за „${q}“. Пробај: тросед, маса, кревет.`:'Нема производ со овие филтри. Избери „Сите“ кај цена и материјал.');fillg(L,$('grid'))}
+ const L=P.filter(p=>(!c||p.c==c[1])&&hit(p,q)&&(h!='akcija'||p.o)&&(h!='zaliha'&&!$('stk').checked||stock(p))&&(!m||p.m==m)&&p.p<=+$('max').value&&(!w||p.w<=w));
+ if(o)L.sort((a,b)=>o=='up'?a.p-b.p:b.p-a.p);const k=[$('stk').checked,m,$('max').value!='99999',o,w].filter(Boolean).length;$('fb').textContent=k?`Филтри (${k})`:'Филтри';$('num').textContent=L.length?`Производи: ${L.length}`:(q?`Нема резултат за „${q}“. Пробај: тросед, маса, кревет.`:'Нема производ со овие филтри. Избери „Сите“ кај цена и материјал или зголеми ја ширината.');fillg(L,$('grid'))}
+const fit=p=>{const w=+$('fw').value||0;if(!w)return'';const d=w-p.w,k=Math.max(w,p.w);return`<div class="wl"><div style="width:${w/k*100}%"><small>Ѕид ${w} cm</small></div><div class="${d<0?'no':''}" style="width:${p.w/k*100}%"><small>${p.w} cm</small></div></div><p><b>${d<0?`Не собира, фалат ${-d} cm.`:d<10?`Собира тесно, остануваат ${d} cm.`:`Собира, остануваат ${d} cm.`}</b> <a href="#site">Види сѐ до ${w} cm</a></p>`};
 function prod(p){const c=C.find(c=>c[1]==p.c);if(pic>1)pic=0;
  $('prod').innerHTML=`<div class="crumb"><a href="#pocetna">Почетна</a><a href="#${c[0]}">${c[2]}</a><b>${p.n}</b></div><div class="pd"><div>${pic?`<img class="full" src="${px(p.g[0],1400)}" alt="${p.n} во простор">`:crop(p,1800)}<div class="th">${[0,1].map(k=>`<button data-pic="${k}" aria-pressed="${k==pic}" aria-label="${k?'Во простор':'Производ'}">${k?`<img src="${px(p.g[0],400)}" alt="">`:crop(p,500)}</button>`).join('')}</div></div>
  <div class="pi"><div><p class="mute">${c[2]}</p><h1>${p.n}</h1></div><p class="pr">${price(p)}</p><div class="kv"><b style="font-weight:600">Боја</b><span>${p.col}</span></div>
  <div class="buy"><div class="qty"><button data-n="-1" aria-label="Помалку">−</button><b>${n}</b><button data-n="1" aria-label="Повеќе">+</button></div><button class="go" data-add="${p.id}|0">Во кошничка <span style="font-weight:400">${den(p.p*n)}</span></button></div>
+ <a class="go o vb" href="viber://forward?text=${encodeURIComponent(`Здраво, ме интересира ${p.n} (${p.col.toLowerCase()}), ${den(p.p)}\n${location.href.split(/[?#]/)[0]}#p-${p.id}`)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H11l-5 4v-4H4z"/></svg>Прашај на Viber</a>
  <p>${p.st?`<b style="font-weight:600">На залиха: ${p.st}.</b> Испорака по договор.`:'<b style="font-weight:600" class="sale">По нарачка.</b> Испорака за 4–6 недели.'}</p>
- <div><details open><summary>Димензии</summary><dl><dt>Ширина</dt><dd>${p.w} cm</dd><dt>Длабочина</dt><dd>${p.d} cm</dd><dt>Висина</dt><dd>${p.h} cm</dd></dl></details><details><summary>Материјал</summary><p>${p.m}, ${p.col.toLowerCase()}.</p></details><details><summary>Достава и монтажа</summary><p>Достава во Скопје ${den(Z['Скопје'][p.big||0])}, за другите градови цената е во кошничката. ${p.as?`Монтажа ${den(p.as)}, по избор.`:'Доаѓа составено.'}</p></details></div></div></div>
+ <div><details open><summary>Димензии</summary><dl><dt>Ширина</dt><dd>${p.w} cm</dd><dt>Длабочина</dt><dd>${p.d} cm</dd><dt>Висина</dt><dd>${p.h} cm</dd></dl></details><details open><summary>Ќе ми собере ли?</summary><label class="fit">Ширина на твојот ѕид, cm<input id="wall" inputmode="numeric" maxlength="3" placeholder="На пр. 250" value="${+$('fw').value||''}"></label><div id="fo" aria-live="polite">${fit(p)}</div></details><details><summary>Материјал</summary><p>${p.m}, ${p.col.toLowerCase()}.</p></details><details><summary>Достава и монтажа</summary><p>Достава во Скопје ${den(Z['Скопје'][p.big||0])}, за другите градови цената е во кошничката. ${p.as?`Монтажа ${den(p.as)}, по избор.`:'Доаѓа составено.'}</p></details></div></div></div>
  <div class="band" style="padding-top:0"><h2 style="margin-bottom:22px">Оди со ова</h2><div class="grid" id="rel"></div></div>`;
  fillg(p.r.map(by),$('rel'))}
 function draw(){const h=location.hash.slice(1),p=h.startsWith('p-')&&by(h.slice(2)),L=C.some(c=>c[0]==h)||['site','akcija','zaliha'].includes(h);
@@ -172,7 +178,7 @@ $('cart').addEventListener('click',e=>{if(e.target==$('cart'))$('cart').close()}
 $('open').onclick=openCart;$('fb').onclick=()=>$('fb').setAttribute('aria-expanded',$('fil').classList.toggle('on'));$('mb').onclick=()=>$('hd').classList.toggle('on');
 $('sb').onclick=()=>{$('find').hidden=!$('find').hidden;if($('find').hidden){$('q').value='';draw()}else $('q').focus()};
 $('q').addEventListener('input',()=>{if(location.hash!='#site')location.hash='site';else draw()});
-for(const i of['mat','sort','max','stk'])$(i).addEventListener('input',draw);
+for(const i of['mat','sort','max','stk','fw'])$(i).addEventListener('input',draw);
 for(const i of['fc','fm'])$(i).addEventListener('change',cart);
 $('order').onsubmit=e=>{e.preventDefault();const bad=!$('fn').value.trim()?['fn','Внеси име и презиме.']:!okTel($('ft').value)?['ft','Внеси телефон со 9 цифри, на пр. 070 555 123.']:!$('fa').value.trim()?['fa','Внеси адреса за достава.']:0;
  $('err').textContent=bad?bad[1]:'';if(bad)return $(bad[0]).focus();
@@ -183,6 +189,7 @@ $('fn1').innerHTML=C.map(c=>`<a href="#${c[0]}">${c[2]}</a>`).join('');
 $('rooms').innerHTML=C.map(c=>`<a href="#${c[0]}"><img src="${px(c[4],900)}" style="object-position:${c[5]}" alt="${c[2]}"><strong>${c[2]}</strong><span class="mute">${c[3]}</span></a>`).join('');
 $('mat').innerHTML='<option value="">Сите</option>'+[...new Set(P.map(p=>p.m))].map(m=>`<option>${m}</option>`).join('');
 $('fc').innerHTML=Object.keys(Z).map(z=>`<option>${z}</option>`).join('');
+document.addEventListener('input',e=>{if(e.target.id=='wall'){$('fw').value=e.target.value.replace(/\D/g,'');$('fo').innerHTML=fit(cur)}});
 addEventListener('hashchange',()=>{pic=0;n=1;draw();scrollTo(0,0)});
 let wide=innerWidth>860;addEventListener('resize',()=>{if(wide!=(wide=innerWidth>860))draw()});
 const F=[...document.querySelectorAll('input,select,textarea')],hot=window.claude?.hot;
