@@ -1,7 +1,11 @@
 <!DOCTYPE html>
 <html lang="mk"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Продавница за мебел</title>
+<title>Намести | мебел на парче</title>
+<meta name="description" content="Намести го домот, парче по парче. Избери онлајн, плати при достава.">
+<meta property="og:title" content="Намести | мебел на парче">
+<meta property="og:description" content="Избери онлајн, плати при достава.">
+<meta property="og:image" content="https://images.pexels.com/photos/1866149/pexels-photo-1866149.jpeg?auto=compress&cs=tinysrgb&w=1200">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&display=swap">
 <style>
@@ -29,7 +33,7 @@ header>a{font-size:28px;font-weight:600;letter-spacing:-.04em}header>a:hover{tex
 @media(max-width:860px){header>a{margin-right:auto}#mb{display:grid}header nav{display:none;flex-basis:100%;order:9;flex-direction:column;font-size:20px}header.on nav{display:flex}}
 </style>
 <div class="strip"><span>Плаќање при достава низ цела Македонија</span><span>Салон во Скопје &nbsp; 070 555 123</span></div>
-<header id="hd"><a href="#pocetna">Парче</a><nav id="nav"></nav><div class="tools"><button class="ic" id="sb" aria-label="Пребарај"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg></button><button class="ic" id="open" aria-label="Кошничка"><b id="cnt">0</b></button><button class="ic" id="mb" aria-label="Мени"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div><div id="find" hidden><input id="q" type="search" aria-label="Пребарај" placeholder="Што бараш?"></div></header>
+<header id="hd"><a href="#pocetna">Намести</a><nav id="nav"></nav><div class="tools"><button class="ic" id="sb" aria-label="Пребарај"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg></button><button class="ic" id="open" aria-label="Кошничка"><b id="cnt">0</b></button><button class="ic" id="mb" aria-label="Мени"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div><div id="find" hidden><input id="q" type="search" aria-label="Пребарај" placeholder="На пр. тросед или trosed"></div></header>
 <main>
 
 <div id="home">
@@ -42,7 +46,7 @@ header>a{font-size:28px;font-weight:600;letter-spacing:-.04em}header>a:hover{tex
 .tabs{display:flex;flex-wrap:wrap;gap:4px 26px;align-items:center;margin-bottom:22px}.tabs button{font-size:20px;font-weight:600;color:#777a7e;min-height:44px}.tabs [aria-pressed=true]{color:var(--ink)}.tabs a{margin-left:auto}
 .ed{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));background:var(--tile)}.ed>img{height:100%;object-fit:cover;max-height:640px}.ed form{padding:clamp(24px,4vw,60px);display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-content:center}.ed form>*{grid-column:1/-1}.ed form>.t{grid-column:auto}
 </style>
-<section class="hero"><img src="https://images.pexels.com/photos/1866149/pexels-photo-1866149.jpeg?auto=compress&cs=tinysrgb&w=2000" alt="Кожен тросед на сонце"><div><h1>Едно парче менува сѐ</h1><p>Избери онлајн, плати при достава.</p><a class="go" href="#dnevna">Дневна соба</a></div></section>
+<section class="hero"><img src="https://images.pexels.com/photos/1866149/pexels-photo-1866149.jpeg?auto=compress&cs=tinysrgb&w=2000" alt="Кожен тросед на сонце"><div><h1>Намести го домот, парче по парче</h1><p>Избери онлајн, плати при достава.</p><a class="go" href="#dnevna">Дневна соба</a></div></section>
 <section class="band"><h2>Купувај по простор</h2><div class="row rooms" id="rooms"></div></section>
 <p class="band say"><span>Не мора цел сет. Почни од столицата што ја седиш секој ден.</span> Другото ќе дојде само.</p>
 <section class="band"><div class="tabs" id="tabs"></div><div class="grid" id="best"></div></section>
@@ -78,7 +82,7 @@ dialog{border:0;padding:0;color:var(--ink);background:#fff;width:min(500px,100%)
 #order{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}#order>*{grid-column:1/-1}#order>.h{grid-column:auto}@media(max-width:400px){#order>.h{grid-column:1/-1}}
 .sum div{display:flex;justify-content:space-between;gap:12px}.sum .tot{font-weight:600;font-size:21px;margin-top:6px;border-top:1px solid;padding-top:8px}.err{color:var(--red);font-weight:500}
 </style>
-<footer class="band"><div><b>Купувај</b><span id="fn1"></span></div><div><b>Помош</b><br>Достава по градови<br>Монтажа по избор<br>Плаќање при достава</div><div><b>Салон</b><br>ул. Пример 12, Скопје<br>Пон–саб, 10–20 часот</div><div><b>Контакт</b><br>Телефон и Viber: 070 555 123<br>info@parce.example</div><p>Пример за дизајн. Името, производите, цените и контактите се измислени, а фотографиите се од Pexels.</p></footer>
+<footer class="band"><div><b>Купувај</b><span id="fn1"></span></div><div><b>Помош</b><br>Достава по градови<br>Монтажа по избор<br>Плаќање при достава</div><div><b>Салон</b><br>ул. Пример 12, Скопје<br>Пон–саб, 10–20 часот</div><div><b>Контакт</b><br>Телефон и Viber: 070 555 123<br>info@namesti.example</div><p>Пример за дизајн. Името, производите, цените и контактите се измислени, а фотографиите се од Pexels.</p></footer>
 <style>
 #fb{display:none}
 @media(max-width:640px){
@@ -131,10 +135,17 @@ const pk=p=>S.pick[p.id]??first(p),
 card=p=>`<article class="card">${p.o?'<span class="tag sale">Акција</span>':''}<a class="im" href="#p-${p.id}">${crop(p)}</a><h3><a href="#p-${p.id}">${p.n}</a></h3><p>${price(p)}</p><p class="mute">${p.col}</p><span class="st">${p.st?'На залиха':'По нарачка'}</span></article>`,
 fillg=(L,el)=>{el.innerHTML=L.map(card).join('')+(L.length%6?'<div class="fill"></div>'.repeat((innerWidth>860?3-L.length%3:2-L.length%2)%(innerWidth>860?3:2)):'')};
 function home(){$('tabs').innerHTML=C.slice(0,3).map((c,i)=>`<button data-tab="${i}" aria-pressed="${i==S.tab}">${c[2]}</button>`).join('')+'<a class="go o" href="#site">Види сѐ</a>';fillg(P.filter(p=>p.c==C[S.tab][1]).slice(0,innerWidth>860?3:4),$('best'))}
-function list(h){const c=C.find(c=>c[0]==h),q=$('q').value.trim().toLowerCase(),m=$('mat').value,o=$('sort').value;
+// Пребарување: кирилица и латиница се сведуваат на ист облик, па „фотелја“, „fotelja“ и „фотелjа“ се исто.
+const TR={а:'a',б:'b',в:'v',г:'g',д:'d',ѓ:'g',е:'e',ж:'z',з:'z',ѕ:'dz',и:'i',ј:'j',к:'k',л:'l',љ:'l',м:'m',н:'n',њ:'n',о:'o',п:'p',р:'r',с:'s',т:'t',ќ:'k',у:'u',ф:'f',х:'h',ц:'c',ч:'c',џ:'dz',ш:'s'},
+norm=t=>[...t.toLowerCase().normalize('NFC')].map(c=>TR[c]??c).join('').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/dzh|dž/g,'dz').replace(/([zscdkg])[hj]/g,(m,a)=>a=='d'?'g':a).replace(/lj/g,'l').replace(/nj/g,'n').replace(/ck/g,'k').replace(/w/g,'v').replace(/q/g,'k').replace(/[jy]/g,'i').replace(/(.)\1/g,'$1'),
+SYN=[[/тросед|гарнитура/i,'кауч софа гарнитура тросед двосед'],[/фотелја/i,'стол за одмор'],[/плакар/i,'гардеробер орман ормар шкаф'],[/комода/i,'шкаф фиоки регал'],[/полица/i,'регал библиотека за книги'],[/кревет/i,'лежај душек спална'],[/маса|масичка/i,'маса маси биро'],[/работна маса/i,'бироа биро деск'],[/стол/i,'столица столче стол']],
+idx=new Map(P.map(p=>[p.id,norm([p.n,p.c,p.m,p.col,...SYN.filter(s=>s[0].test(p.n)).map(s=>s[1])].join(' ')).split(/[^a-z0-9]+/).filter(Boolean)])),
+near=(a,b)=>{let i=0,j=0,e=0;while(i<a.length&&j<b.length){if(a[i]==b[j]){i++;j++;continue}if(++e>1)return false;if(a.length>b.length)i++;else if(a.length<b.length)j++;else{i++;j++}}return e+(a.length-i)+(b.length-j)<=1},
+hit=(p,q)=>norm(q).split(/[^a-z0-9]+/).filter(Boolean).every(t=>idx.get(p.id).some(w=>w.startsWith(t)||t.length>3&&w.includes(t)||t.length>3&&t[0]==w[0]&&near(t,w)));
+function list(h){const c=C.find(c=>c[0]==h),q=$('q').value.trim(),m=$('mat').value,o=$('sort').value;
  $('lh').textContent=c?c[2]:h=='akcija'?'Акција':h=='zaliha'?'На залиха':q?'Резултати':'Сите производи';$('lc').innerHTML='<a href="#pocetna">Почетна</a><b></b>';$('lc').lastChild.textContent=$('lh').textContent;
- const L=P.filter(p=>(!c||p.c==c[1])&&(h!='akcija'||p.o)&&(h!='zaliha'&&!$('stk').checked||stock(p))&&(!m||p.m==m)&&p.p<=+$('max').value&&(p.n+p.c+p.m+p.v.map(v=>v[0])).toLowerCase().includes(q));
- if(o)L.sort((a,b)=>o=='up'?a.p-b.p:b.p-a.p);const k=[$('stk').checked,m,$('max').value!='99999',o].filter(Boolean).length;$('fb').textContent=k?`Филтри (${k})`:'Филтри';$('num').textContent=L.length?`Производи: ${L.length}`:'Нема производ со овие филтри. Избери „Сите“ кај цена и материјал.';fillg(L,$('grid'))}
+ const L=P.filter(p=>(!c||p.c==c[1])&&hit(p,q)&&(h!='akcija'||p.o)&&(h!='zaliha'&&!$('stk').checked||stock(p))&&(!m||p.m==m)&&p.p<=+$('max').value);
+ if(o)L.sort((a,b)=>o=='up'?a.p-b.p:b.p-a.p);const k=[$('stk').checked,m,$('max').value!='99999',o].filter(Boolean).length;$('fb').textContent=k?`Филтри (${k})`:'Филтри';$('num').textContent=L.length?`Производи: ${L.length}`:(q?`Нема резултат за „${q}“. Пробај: тросед, маса, кревет.`:'Нема производ со овие филтри. Избери „Сите“ кај цена и материјал.');fillg(L,$('grid'))}
 function prod(p){const c=C.find(c=>c[1]==p.c);if(pic>1)pic=0;
  $('prod').innerHTML=`<div class="crumb"><a href="#pocetna">Почетна</a><a href="#${c[0]}">${c[2]}</a><b>${p.n}</b></div><div class="pd"><div>${pic?`<img class="full" src="${px(p.g[0],1400)}" alt="${p.n} во простор">`:crop(p,1800)}<div class="th">${[0,1].map(k=>`<button data-pic="${k}" aria-pressed="${k==pic}" aria-label="${k?'Во простор':'Производ'}">${k?`<img src="${px(p.g[0],400)}" alt="">`:crop(p,500)}</button>`).join('')}</div></div>
  <div class="pi"><div><p class="mute">${c[2]}</p><h1>${p.n}</h1></div><p class="pr">${price(p)}</p><div class="kv"><b style="font-weight:600">Боја</b><span>${p.col}</span></div>
@@ -160,7 +171,7 @@ document.addEventListener('click',e=>{if(e.target.closest('nav a'))$('hd').class
 $('cart').addEventListener('click',e=>{if(e.target==$('cart'))$('cart').close()});
 $('open').onclick=openCart;$('fb').onclick=()=>$('fb').setAttribute('aria-expanded',$('fil').classList.toggle('on'));$('mb').onclick=()=>$('hd').classList.toggle('on');
 $('sb').onclick=()=>{$('find').hidden=!$('find').hidden;if($('find').hidden){$('q').value='';draw()}else $('q').focus()};
-$('q').addEventListener('input',()=>{if($('list').hidden)location.hash='site';else draw()});
+$('q').addEventListener('input',()=>{if(location.hash!='#site')location.hash='site';else draw()});
 for(const i of['mat','sort','max','stk'])$(i).addEventListener('input',draw);
 for(const i of['fc','fm'])$(i).addEventListener('change',cart);
 $('order').onsubmit=e=>{e.preventDefault();const bad=!$('fn').value.trim()?['fn','Внеси име и презиме.']:!okTel($('ft').value)?['ft','Внеси телефон со 9 цифри, на пр. 070 555 123.']:!$('fa').value.trim()?['fa','Внеси адреса за достава.']:0;
