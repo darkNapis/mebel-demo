@@ -23,7 +23,9 @@ label{display:block;font-size:14px;font-weight:500}label>input,label>select,labe
 .band{padding:clamp(44px,6vw,88px) var(--g)}.mute{color:var(--mute);font-size:14px}[hidden]{display:none!important}:focus-visible{outline:3px solid #2f6f77;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 html{scroll-padding-top:70px}
-</style></head><body>
+</style>
+<script>if(matchMedia('(prefers-reduced-motion:no-preference)').matches){document.documentElement.classList.add('mo');setTimeout(()=>document.documentElement.classList.remove('mo'),2500)}</script>
+</head><body>
 
 <style>
 .strip{background:#222326;color:#fff;font-size:14px;padding:9px var(--g);display:flex;justify-content:space-between;gap:20px}.strip span:last-child{white-space:nowrap}@media(max-width:700px){.strip span:last-child{display:none}.strip{justify-content:center}}
@@ -48,17 +50,17 @@ header>a{font-size:28px;font-weight:600;letter-spacing:-.04em}header>a:hover{tex
 <style>
 .hero h1{text-wrap:balance}.hero{position:relative}.hero img{height:clamp(300px,62vw,900px);object-fit:cover;object-position:50% 100%}.hero div{position:absolute;left:0;right:0;top:6%;text-align:center}.hero h1{font-size:clamp(34px,4.4vw,60px)}.hero p{font-size:18px;margin:10px 0 18px}
 @media(max-width:860px){.hero div{position:static;text-align:left;padding:24px var(--g) 0}}
-.row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-inline:var(--g);margin-inline:calc(var(--g)*-1);scroll-padding-left:var(--g);scrollbar-width:none}.row>*{scroll-snap-align:start;flex:1 0 min(68vw,270px)}
+.row{display:flex;gap:16px;overflow:auto hidden;scroll-snap-type:x mandatory;padding-inline:var(--g);margin-inline:calc(var(--g)*-1);scroll-padding-left:var(--g);scrollbar-width:none}.row>*{scroll-snap-align:start;flex:1 0 min(68vw,270px)}
 .rooms{margin-top:22px}.rooms img{aspect-ratio:5/6;object-fit:cover}.rooms strong{display:block;font-size:20px;font-weight:600;margin-top:12px}
 .say{font-size:clamp(28px,4.4vw,58px);line-height:1.14;letter-spacing:-.025em;padding-block:0;max-width:22em}.say span{color:#5c5f63}
 .tabs{display:flex;flex-wrap:wrap;gap:4px 26px;align-items:center;margin-bottom:22px}.tabs button{font-size:20px;font-weight:600;color:#5c5f63;min-height:44px}.tabs [aria-pressed=true]{color:var(--ink)}.tabs a{margin-left:auto}
-.ed{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));background:var(--tile)}.ed>img{height:100%;object-fit:cover;max-height:640px}.ed form{padding:clamp(24px,4vw,60px);display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-content:center}.ed form>*{grid-column:1/-1}.ed form>.t{grid-column:auto}
+.ed{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));background:var(--tile)}.ed form{padding:clamp(24px,4vw,60px);display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-content:center}.ed form>*{grid-column:1/-1}.ed form>.t{grid-column:auto}
 </style>
-<section class="hero"><img src="https://images.pexels.com/photos/1866149/pexels-photo-1866149.jpeg?auto=compress&cs=tinysrgb&w=2000" alt="Кожен тросед на сонце"><div><h1>Намести го домот, парче по парче</h1><p>Избери онлајн, плати при достава.</p><a class="go" href="#site">Види ги сите производи</a></div></section>
+<section class="hero"><span class="fr"><img src="https://images.pexels.com/photos/1866149/pexels-photo-1866149.jpeg?auto=compress&cs=tinysrgb&w=2000" alt="Кожен тросед на сонце"></span><div><h1>Намести го домот, парче по парче</h1><p>Избери онлајн, плати при достава.</p><a class="go" href="#site">Види ги сите производи</a></div></section>
 <section class="band"><h2>Купувај по простор</h2><div class="row rooms" id="rooms"></div></section>
 <p class="band say"><span>Не мора цел сет. Почни од столицата што ја седиш секој ден.</span> Другото ќе дојде само.</p>
 <section class="band"><div class="tabs" id="tabs"></div><div class="grid" id="best"></div></section>
-<section class="ed" id="pomerka"><img src="https://images.pexels.com/photos/6934243/pexels-photo-6934243.jpeg?auto=compress&cs=tinysrgb&w=1300" alt="Полици и маса изработени по мерка"><form id="quote"><h2>Ти треба друга димензија?</h2><p>Прати ги мерките и ќе добиеш понуда за изработка.</p><label>Што ти треба<select id="qt"><option>Плакар</option><option>Кујна</option><option>Полица</option><option>Маса</option><option>Друго</option></select></label><label class="t">Ширина, cm<input id="qw" inputmode="numeric"></label><label class="t">Висина, cm<input id="qh" inputmode="numeric"></label><label class="t">Длабочина<input id="qd" inputmode="numeric"></label><label>Телефон<input id="qp" type="tel" placeholder="070 555 123"></label><p class="ag">Податоците ги користиме само за понудата. <a href="#privatnost">Политика за приватност</a></p><button class="go">Побарај понуда</button><p id="qmsg" class="mute" role="status"></p></form></section>
+<section class="ed" id="pomerka"><span class="fr"><img src="https://images.pexels.com/photos/6934243/pexels-photo-6934243.jpeg?auto=compress&cs=tinysrgb&w=1300" alt="Полици и маса изработени по мерка"></span><form id="quote"><h2>Ти треба друга димензија?</h2><p>Прати ги мерките и ќе добиеш понуда за изработка.</p><label>Што ти треба<select id="qt"><option>Плакар</option><option>Кујна</option><option>Полица</option><option>Маса</option><option>Друго</option></select></label><label class="t">Ширина, cm<input id="qw" inputmode="numeric"></label><label class="t">Висина, cm<input id="qh" inputmode="numeric"></label><label class="t">Длабочина<input id="qd" inputmode="numeric"></label><label>Телефон<input id="qp" type="tel" placeholder="070 555 123"></label><p class="ag">Податоците ги користиме само за понудата. <a href="#privatnost">Политика за приватност</a></p><button class="go">Побарај понуда</button><p id="qmsg" class="mute" role="status"></p></form></section>
 </div>
 
 <style>
@@ -149,7 +151,7 @@ mark{background:#ffe9a3;padding:1px 5px}.dn{border:1px solid #c9a227;background:
 footer{background:#222326;color:#fff;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:28px;font-size:15px;line-height:1.9}footer b{font-weight:600}footer a{display:block}footer p{grid-column:1/-1;color:#b9bcc0;font-size:14px;border-top:1px solid #4a4c50;padding-top:16px}
 dialog{border:0;padding:0;color:var(--ink);background:#fff;width:min(500px,100%);height:100%;max-height:none;max-width:none;margin:0 0 0 auto;overflow:auto}dialog::backdrop{background:#0007}
 .x{position:sticky;top:0;display:block;margin:0 0 -52px auto;z-index:2;width:52px;height:52px;font-size:28px;background:#fff}.box{padding:24px}
-.cr{display:block;position:relative;overflow:hidden;aspect-ratio:6/5;background:var(--tile);width:100%}.cr img{position:absolute;max-width:none;height:auto}.im .cr img{transition:transform .5s}.im:hover .cr img{transform:scale(1.03)}.full{aspect-ratio:6/5;object-fit:contain;background:var(--tile)}.ln{display:grid;grid-template-columns:88px 1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}.ln .qty{border-color:var(--line)}.ln .qty button{width:40px;height:44px}
+.cr{display:block;position:relative;overflow:hidden;aspect-ratio:6/5;background:var(--tile);width:100%}.cr img{position:absolute;max-width:none;height:auto}.full{aspect-ratio:6/5;object-fit:contain;background:var(--tile)}.ln{display:grid;grid-template-columns:88px 1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}.ln .qty{border-color:var(--line)}.ln .qty button{width:40px;height:44px}
 #order{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}#order>*{grid-column:1/-1}#order>.h{grid-column:auto}@media(max-width:400px){#order>.h{grid-column:1/-1}}
 .sum div{display:flex;justify-content:space-between;gap:12px}.sum .tot{font-weight:600;font-size:21px;margin-top:6px;border-top:1px solid;padding-top:8px}.err{color:var(--red);font-weight:500}
 </style>
@@ -169,7 +171,7 @@ dialog{border:0;padding:0;color:var(--ink);background:#fff;width:min(500px,100%)
 .fil{padding-block:14px;gap:8px 16px}#fb{display:inline-flex;min-height:44px;padding:8px 20px}.fil label{display:none}.fil.on label{display:flex;order:1;width:100%;justify-content:space-between;border-top:1px solid var(--line);padding-top:6px}.fil.on label:first-of-type{flex-direction:row-reverse}
 }
 </style>
-<dialog id="cart" aria-label="Кошничка"><button class="x" data-x aria-label="Затвори">×</button><div class="box">
+<dialog id="cart" data-lenis-prevent aria-label="Кошничка"><button class="x" data-x aria-label="Затвори">×</button><div class="box">
 <div id="full"><h2>Кошничка</h2><div id="lines"></div>
 <form id="order" novalidate><h3 style="font-size:21px;font-weight:600">Достава</h3>
 <label class="h">Име и презиме<input id="fn" autocomplete="name"></label><label class="h">Телефон<input id="ft" type="tel" autocomplete="tel" placeholder="070 555 123"></label>
@@ -181,6 +183,7 @@ dialog{border:0;padding:0;color:var(--ink);background:#fff;width:min(500px,100%)
 <div id="empty" hidden><h2>Кошничката е празна</h2><p style="margin:12px 0 20px">Додади парче од каталогот.</p><button class="go" data-x>Продолжи со разгледување</button></div>
 <div id="done" hidden><h2>Нарачката е примена</h2><p id="dmsg" style="margin:14px 0"></p><p class="mute" style="margin-bottom:20px">Ова е пример, па ништо не е испратено.</p><button class="go" data-x>Продолжи со разгледување</button></div>
 </div></dialog>
+<link rel="stylesheet" href="motion.css?v=1">
 <script>{
 const P=[
 {id:1,n:'Кожен тросед Рид',c:'Дневна',p:58900,o:64900,w:210,d:88,h:78,m:'Кожа',big:1,as:900,col:'Коњак',st:2,g:[1866149,1.333,.14,.05,.85],r:[6,2,14]},
@@ -264,7 +267,7 @@ bub='<path d="M4 5h24v17H15l-7 6v-6H4z"/>',KA=[
 ['WhatsApp',KON.telTxt,`https://wa.me/${KON.tel}?text=${hi}`,'<path d="M4 28l2-6A12 12 0 1 1 11 26.500z"/><path d="M12 11c0 5 4 9 9 9l1-3-3-1-1 1c-1.500-.5-2.500-1.500-3-3l1-1-1-3z"/>'],
 ['Е-пошта',KON.mailTxt,KON.mail?`mailto:${KON.mail}`:'','<path d="M3 7h26v18H3zM3 8l13 10L29 8"/>']];
 $('ch').innerHTML=KA.map(k=>`<a href="${k[2]||'#kontakt'}"${k[2].startsWith('http')?' target="_blank" rel="noopener"':''}><svg viewBox="0 0 32 32" aria-hidden="true">${k[3]}</svg><span><b>${k[0]}</b><span>${k[1]}</span></span></a>`).join('');
-document.addEventListener('click',e=>{const a=e.target.closest('a[href="#kontakt"]');if(!a)return;e.preventDefault();$('hd').classList.remove('on');if(a.closest('#ch'))$('kmsg').textContent='Ова е пример. Тука ќе стои вистинскиот контакт на продавницата.';else $('kontakt').scrollIntoView()});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="#kontakt"]');if(!a)return;e.preventDefault();$('hd').classList.remove('on');if(a.closest('#ch'))$('kmsg').textContent='Ова е пример. Тука ќе стои вистинскиот контакт на продавницата.';else window.namesti.scrollTo($('kontakt'))});
 $('nav').innerHTML=C.map(c=>`<a href="#${c[0]}">${c[1]}</a>`).join('')+'<a href="#zaliha">На залиха</a><a class="sale" href="#akcija">Акција</a><a href="#kontakt">Контакт</a>';
 $('fn3').innerHTML=docs;
 $('wc').onclick=()=>navigator.clipboard.writeText($('wt').textContent).then(()=>$('wc').textContent='Копирано',()=>$('wc').textContent='Означи го текстот и копирај рачно');
@@ -273,6 +276,8 @@ $('rooms').innerHTML=C.map(c=>`<a href="#${c[0]}"><img src="${px(c[4],900)}" sty
 $('mat').innerHTML='<option value="">Сите</option>'+[...new Set(P.map(p=>p.m))].map(m=>`<option>${m}</option>`).join('');
 $('fc').innerHTML=Object.keys(Z).map(z=>`<option>${z}</option>`).join('');
 document.addEventListener('input',e=>{if(e.target.id=='wall'){$('fw').value=e.target.value.replace(/\D/g,'');$('fo').innerHTML=fit(cur)}});
+// Приклучок за motion.js
+window.namesti={draw,scrollTo:el=>el.scrollIntoView()};
 addEventListener('hashchange',()=>{pic=0;n=1;draw();scrollTo(0,0)});
 let wide=innerWidth>860;addEventListener('resize',()=>{if(wide!=(wide=innerWidth>860))draw()});
 // Жива позадина. LIVE=false ја исклучува. Бојата и силуетите ги движи само скролањето.
@@ -300,4 +305,9 @@ hot?.snapshot?.(()=>({S,f:F.map(e=>[e.id,e.type=='checkbox'?e.checked:e.value])}
 const start=d=>{if(d?.S)S=d.S;d?.f?.forEach(([i,v])=>{const e=$(i);if(e)e.type=='checkbox'?e.checked=v:e.value=v});draw();cart()};
 hot?.ready?hot.ready(start):start(hot?.data??{});
 
-}</script></body></html>
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.min.js" integrity="sha384-RQrdVij4tV17GVCNldm7ZbzebBRU7iihAQXwoA4F85FcNnzI8ONL7CQz4U/GWj1D" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" integrity="sha384-3vCAhD+a3BOliP3QqjQINn6ZWiZxoqu0WFxX5ZQZgqekDZuSb1mJBrrLMmu94H8f" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" integrity="sha384-H2WL1iy/jKQQ7MTHU2hskZKNHTYWWD/KgKE1vCNnaWY8An2ESTh23KN/fTp8XS3j" crossorigin="anonymous"></script>
+<script defer src="motion.js?v=1"></script>
+</body></html>

@@ -1,0 +1,36 @@
+/* Движење за Намести. Без JS или со исклучени анимации сè останува видливо и статично. */
+
+/* Lenis */
+html{scrollbar-gutter:stable}
+html.lenis{height:auto}
+.lenis.lenis-stopped{overflow:hidden}
+.lenis [data-lenis-prevent]{overscroll-behavior:contain}
+
+/* Рамки за parallax: сликата се движи внатре, рамката стои */
+.fr{display:block;position:relative;overflow:hidden}
+.ed .fr{min-height:300px;max-height:640px}
+.ed .fr img{position:absolute;left:0;top:-9%;height:118%;object-fit:cover}
+@media(max-width:860px){.ed .fr{aspect-ratio:4/3;min-height:0}}
+
+/* Линиите меѓу картичките се на самите картички, за да не се гледа сива подлога додека се појавуваат */
+.grid{background:#fff}
+.card{box-shadow:1px 0 0 var(--line),0 1px 0 var(--line)}
+.card .im{overflow:hidden}
+@media(min-width:861px){.card:nth-child(3n){box-shadow:0 1px 0 var(--line)}}
+@media(max-width:860px){.card:nth-child(2n){box-shadow:0 1px 0 var(--line)}}
+#open b{will-change:transform}
+
+/* Насловот чека GSAP, најмногу 2,5 секунди (види ја скриптата во <head>) */
+.mo .hero div>*{opacity:0}
+
+/* Додека трае преминот кон каталогот, од почетната останува само насловната слика */
+#home.leaving>:not(.hero){display:none}
+
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .card{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+ .card .cr{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+ .card:hover{transform:translateY(-5px);box-shadow:0 0 0 1px var(--line),0 16px 30px -14px #0d0d0e40;z-index:2}
+ .card:hover .cr{transform:scale(1.045)}
+}
+/* GSAP и CSS transition не смеат истовремено да го менуваат transform */
+.card.rv{transition:none}
