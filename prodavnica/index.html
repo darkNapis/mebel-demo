@@ -2,8 +2,8 @@
 <html lang="mk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>Намести продавница</title>
 <meta name="claude:search" content="Продавница за мебел „Намести“, преглед. 14 производи со филтер, кошничка, достава по град и плаќање готово или на сметка. Нарачките се пробни. Furniture web shop preview with cart, checkout and test orders.">
-<link rel="stylesheet" href="a/Strana.BJAzG1Pv.css"></head><body>
-<script src="strani.js?v=my7sl92v"></script><script src="naracki.js?v=my7sl92v"></script>
+<link rel="stylesheet" href="a/Strana.B-3EO-oD.css"></head><body>
+<script src="strani.js?v=my7t15yr"></script><script src="naracki.js?v=my7t15yr"></script>
 <script>
 {
 // Секоја страница ги става своите слушачи на window, па се тргаат кога се менува страницата.
@@ -11,20 +11,20 @@ let slusaci=[],br=0;const add=window.addEventListener.bind(window),pravFetch=win
 window.addEventListener=(t,f,o)=>{slusaci.push([t,f,o]);add(t,f,o)};
 window.fetch=(u,i)=>u==='/api/naracka'?window.primi(new Request('https://pregled.invalid/api/naracka',i),{}):pravFetch(u,i);
 const ime=p=>p==='/'?'pocetna':p.replace(/^\/|\/$/g,'').replaceAll('/','-'),PO=Object.fromEntries(Object.keys(STRANI).map(p=>[ime(p),p]));
-let sega='';
+let sega='',klik=false,kade='';const mesta={};history.scrollRestoration='manual';
 const pat=async()=>{
   const h=location.hash.slice(1),p=PO[h]||'/',nova=p!==sega;
   if(nova){
-    sega=p;for(const s of slusaci)window.removeEventListener(...s);slusaci=[];
+    mesta[kade]=scrollY;sega=p;for(const s of slusaci)window.removeEventListener(...s);slusaci=[];
     const s=STRANI[p];document.title=s.naslov;document.body.innerHTML=s.telo.replace(/a\/[\w.-]+\.(webp|jpg)/g,f=>SLIKI[f]||f);br++;
-    for(const src of s.skripti)await import('./'+src+'?n='+br).catch(e=>console.error(e));
+    for(const src of s.skripti){if(sega!==p)return;await import('./'+src+'?n='+br).catch(e=>console.error(e))}
   }
   if(sega!==p)return;
   const cel=!PO[h]&&h&&document.getElementById(h);
-  if(cel)cel.scrollIntoView();else if(nova)scrollTo(0,0);
+  if(cel)cel.scrollIntoView();else if(nova)scrollTo(0,klik?0:mesta[h]||0);klik=false;kade=h;
 };
 document.addEventListener('click',e=>{
-  const a=e.target.closest?.('a[href^="/"]');if(!a)return;e.preventDefault();
+  const a=e.target.closest?.('a[href^="/"]');if(!a)return;e.preventDefault();klik=true;
   const [p,k]=a.getAttribute('href').split('#'),n=k||ime(p);
   if(location.hash.slice(1)===n)pat();else location.hash=n;
 });
