@@ -42,7 +42,8 @@
     }
 
     const mail = el('input', { id: 'amail', type: 'email', autocomplete: 'email', value: user.email });
-    const other = name => el('button', { className: 'go o', textContent: `Продолжи со ${name}`, onclick() { msg.textContent = `Ова е пример. Најавата со ${name} ќе работи кога сајтот ќе се поврзе со сервер.`; } });
+    const other = name => el('button', { className: 'go o', type: 'button', onclick() { msg.textContent = `Ова е пример. Најавата со ${name} ќе работи кога сајтот ќе се поврзе со сервер.`; } },
+      el('img', { src: `vendor/${name.toLowerCase()}.svg`, alt: '', width: 22, height: 22 }), `Продолжи со ${name}`);
     const terms = el('p', { className: 'ag' }, 'Со продолжување ги прифаќаш ', el('a', { href: '#uslovi', textContent: 'Условите за купување' }), '. Како ги користиме податоците пишува во ', el('a', { href: '#privatnost', textContent: 'Политиката за приватност' }), '.');
     box.replaceChildren(
       el('p', { textContent: 'Со профил ги гледаш своите нарачки на едно место. Можеш да нарачаш и без профил.' }),
