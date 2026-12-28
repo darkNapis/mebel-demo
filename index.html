@@ -22,6 +22,7 @@ label{display:block;font-size:14px;font-weight:500}label>input,label>select,labe
 .go{background:#0d0d0e;color:#fff;font-weight:600;min-height:50px;padding:10px 26px;border:1px solid #0d0d0e;display:inline-flex;gap:14px;align-items:center;justify-content:center}.go:hover{background:#3a3b3d;text-decoration:none}.go.o{background:none;color:var(--ink)}.go.o:hover{background:#0d0d0e;color:#fff}
 .band{padding:clamp(44px,6vw,88px) var(--g)}.mute{color:var(--mute);font-size:14px}[hidden]{display:none!important}:focus-visible{outline:3px solid #2f6f77;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{scroll-padding-top:70px}
 </style></head><body>
 
 <style>
@@ -73,6 +74,15 @@ s{white-space:nowrap;color:var(--mute);margin-left:6px}.st{display:inline-block;
 details{border-bottom:1px solid var(--line)}summary{font-weight:600;padding:14px 0;cursor:pointer}details p,details dl{padding-bottom:16px}dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 24px}dt{color:var(--mute)}dd{margin:0}
 </style>
 <div id="prod" hidden></div>
+<style>
+.ct{border-top:1px solid var(--line)}.ct>p{margin-top:8px;max-width:60ch}
+.ch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:26px;border:1px solid var(--line)}
+.ch a{display:flex;gap:14px;align-items:center;padding:22px clamp(12px,2vw,26px);min-height:92px}.ch a+a{border-left:1px solid var(--line)}.ch a:hover{background:var(--tile);text-decoration:none}
+.ch svg{width:30px;height:30px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.ch b{display:block;font-weight:600}.ch span span{font-size:15px;color:var(--mute);overflow-wrap:anywhere}
+#kmsg{min-height:1.5em;margin-top:12px}
+@media(max-width:860px){.ch{grid-template-columns:1fr 1fr}.ch a{flex-direction:column;align-items:flex-start;gap:10px;padding:16px 14px}.ch span span{font-size:13px}.ch a:nth-child(3){border-left:0}.ch a:nth-child(n+3){border-top:1px solid var(--line)}}
+</style>
+<section class="band ct" id="kontakt"><h2>Контакт</h2><p>Имаш прашање за производ, мерки или достава? Јави ни се како што ти е најлесно.</p><div class="ch" id="ch"></div><p id="kmsg" class="mute" role="status"></p></section>
 </main>
 <style>
 footer{background:#222326;color:#fff;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:28px;font-size:15px;line-height:1.9}footer b{font-weight:600}footer a{display:block}footer p{grid-column:1/-1;color:#b9bcc0;font-size:14px;border-top:1px solid #4a4c50;padding-top:16px}
@@ -82,7 +92,7 @@ dialog{border:0;padding:0;color:var(--ink);background:#fff;width:min(500px,100%)
 #order{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}#order>*{grid-column:1/-1}#order>.h{grid-column:auto}@media(max-width:400px){#order>.h{grid-column:1/-1}}
 .sum div{display:flex;justify-content:space-between;gap:12px}.sum .tot{font-weight:600;font-size:21px;margin-top:6px;border-top:1px solid;padding-top:8px}.err{color:var(--red);font-weight:500}
 </style>
-<footer class="band"><div><b>Купувај</b><span id="fn1"></span></div><div><b>Помош</b><br>Достава по градови<br>Монтажа по избор<br>Плаќање при достава</div><div><b>Салон</b><br>ул. Пример 12, Скопје<br>Пон–саб, 10–20 часот</div><div><b>Контакт</b><br>Телефон и Viber: 070 555 123<br>info@namesti.example</div><p>Пример за дизајн. Името, производите, цените и контактите се измислени, а фотографиите се од Pexels.</p></footer>
+<footer class="band"><div><b>Купувај</b><span id="fn1"></span></div><div><b>Помош</b><br>Достава по градови<br>Монтажа по избор<br>Плаќање при достава</div><div><b>Салон</b><br>ул. Пример 12, Скопје<br>Пон–саб, 10–20 часот</div><p>Пример за дизајн. Името, производите, цените и контактите се измислени, а фотографиите се од Pexels.</p></footer>
 <style>
 .vb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7}
 .fil input#fw{width:76px;min-height:38px;margin:0;padding:4px 8px}
@@ -184,7 +194,16 @@ $('order').onsubmit=e=>{e.preventDefault();const bad=!$('fn').value.trim()?['fn'
  $('err').textContent=bad?bad[1]:'';if(bad)return $(bad[0]).focus();
  $('dmsg').textContent=`Ќе ти се јавиме на ${$('ft').value} за да договориме термин. При достава плаќаш ${den(calc().tot)}`;S.cart={};$('order').reset();$('done').hidden=false;cart();$('cart').scrollTop=0};
 $('quote').onsubmit=e=>{e.preventDefault();const ok=okTel($('qp').value);$('qmsg').textContent=ok?'Барањето е примено. Ова е пример, па ништо не е испратено.':'Внеси телефон со 9 цифри, на пр. 070 555 123.';if(ok)$('quote').reset()};
-$('nav').innerHTML=C.map(c=>`<a href="#${c[0]}">${c[1]}</a>`).join('')+'<a href="#zaliha">На залиха</a><a class="sale" href="#akcija">Акција</a>';
+// Внеси вистински податоци тука. Додека tel и mail се празни, повик и е-пошта само покажуваат порака.
+const KON={tel:'',mail:'',telTxt:'070 555 123',mailTxt:'info@namesti.example'},hi=encodeURIComponent('Здраво, имам прашање за мебел од Намести.'),
+bub='<path d="M4 5h24v17H15l-7 6v-6H4z"/>',KA=[
+['Повик',KON.telTxt,KON.tel?`tel:+${KON.tel}`:'','<path d="M9 4l4 7-3 3c1.500 3.500 4.500 6.500 8 8l3-3 7 4c0 3-2 5-5 5C12 28 4 20 4 9c0-3 2-5 5-5z"/>'],
+['Viber',KON.telTxt,KON.tel?`viber://chat?number=%2B${KON.tel}`:`viber://forward?text=${hi}`,bub+'<path d="M10 13.500h.01M16 13.500h.01M22 13.500h.01" stroke-width="2.600"/>'],
+['WhatsApp',KON.telTxt,`https://wa.me/${KON.tel}?text=${hi}`,'<path d="M4 28l2-6A12 12 0 1 1 11 26.500z"/><path d="M12 11c0 5 4 9 9 9l1-3-3-1-1 1c-1.500-.5-2.500-1.500-3-3l1-1-1-3z"/>'],
+['Е-пошта',KON.mailTxt,KON.mail?`mailto:${KON.mail}`:'','<path d="M3 7h26v18H3zM3 8l13 10L29 8"/>']];
+$('ch').innerHTML=KA.map(k=>`<a href="${k[2]||'#kontakt'}"${k[2].startsWith('http')?' target="_blank" rel="noopener"':''}><svg viewBox="0 0 32 32" aria-hidden="true">${k[3]}</svg><span><b>${k[0]}</b><span>${k[1]}</span></span></a>`).join('');
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="#kontakt"]');if(!a)return;e.preventDefault();$('hd').classList.remove('on');if(a.closest('#ch'))$('kmsg').textContent='Ова е пример. Тука ќе стои вистинскиот контакт на продавницата.';else $('kontakt').scrollIntoView()});
+$('nav').innerHTML=C.map(c=>`<a href="#${c[0]}">${c[1]}</a>`).join('')+'<a href="#zaliha">На залиха</a><a class="sale" href="#akcija">Акција</a><a href="#kontakt">Контакт</a>';
 $('fn1').innerHTML=C.map(c=>`<a href="#${c[0]}">${c[2]}</a>`).join('');
 $('rooms').innerHTML=C.map(c=>`<a href="#${c[0]}"><img src="${px(c[4],900)}" style="object-position:${c[5]}" alt="${c[2]}"><strong>${c[2]}</strong><span class="mute">${c[3]}</span></a>`).join('');
 $('mat').innerHTML='<option value="">Сите</option>'+[...new Set(P.map(p=>p.m))].map(m=>`<option>${m}</option>`).join('');
