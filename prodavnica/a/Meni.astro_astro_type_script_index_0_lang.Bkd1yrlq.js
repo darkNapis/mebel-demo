@@ -1,0 +1,1 @@
+var e=document.getElementById(`meni`);document.getElementById(`mo`).addEventListener(`click`,()=>e.showModal()),document.getElementById(`mz`).addEventListener(`click`,()=>e.close()),e.addEventListener(`click`,t=>{(t.target===e||t.target.closest(`a`))&&e.close()});
