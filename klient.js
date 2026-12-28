@@ -7,7 +7,6 @@
 
   /* ---------- Профил ---------- */
   const user = { email: '', step: 'email' }, orders = [];
-  shop.onOrder = (items, total) => { orders.unshift({ items, total }); profile(); };
 
   function profile() {
     const box = $('ab'), logged = user.step === 'in';
@@ -21,7 +20,7 @@
       box.replaceChildren(
         el('p', {}, 'Најавен си како ', el('b', { textContent: user.email }), '.'),
         el('h2', { textContent: 'Мои нарачки' }),
-        ...(orders.length ? orders.map(o => el('div', { className: 'ord' }, el('b', { textContent: o.total }), el('p', { textContent: o.items.join(', ') }), el('span', { className: 'st', textContent: 'Примена' })))
+        ...(orders.length ? orders.map(o => el('div', { className: 'ord' }, el('b', { textContent: o.total }), el('p', { textContent: o.items.join(', ') }), el('span', { className: 'st', textContent: stages(o)[o.at.length - 1][0] }), el('a', { className: 'lk', href: '#naracka', textContent: `Следи нарачка ${o.no}`, onclick() { track(o); } })))
           : [el('p', { className: 'mute', textContent: 'Сè уште немаш нарачки.' }), el('a', { className: 'go', href: '#site', textContent: 'Разгледај производи' })]),
         el('button', { className: 'lk', textContent: 'Одјави се', onclick() { user.email = ''; user.step = 'email'; profile(); } }));
       return;
@@ -55,6 +54,74 @@
       } }, el('label', {}, 'Е-пошта', mail), el('button', { className: 'go', textContent: 'Продолжи' })),
       msg, el('div', { className: 'or', textContent: 'или' }), other('Google'), other('Facebook'), terms);
   }
+
+  /* ---------- Следење нарачка ---------- */
+  // Чекорите се функција од нарачката: мебел на залиха се пакува, мебел по нарачка се изработува.
+  function stages(o) {
+    return [
+      ['Примена', 'Ја добивме нарачката.'],
+      ['Потврдена', 'Ти се јавивме и ја потврдивме.'],
+      o.custom ? ['Се изработува', 'Мебелот е во работилница.'] : ['Се подготвува', 'Го проверуваме и го пакуваме.'],
+      ['На пат', 'Возачот ќе ти се јави пред да дојде.'],
+      ['Доставена', 'Уживај во новото парче.'],
+    ];
+  }
+  const months = ['јануари', 'февруари', 'март', 'април', 'мај', 'јуни', 'јули', 'август', 'септември', 'октомври', 'ноември', 'декември'];
+  const day = d => `${d.getDate()} ${months[d.getMonth()]}`, ago = n => new Date(Date.now() - n * 864e5);
+  const sample = { no: 1024, tel: '070555123', city: 'Битола', items: ['1 × Плакар Бел 4'], total: '52.000 ден.', custom: true, at: [ago(12), ago(11), ago(8)] };
+  const digits = t => t.replace(/\D/g, '');
+
+  shop.onOrder = data => {
+    const o = { ...data, no: 1025 + orders.length, at: [new Date()] };
+    orders.unshift(o); profile(); track(o);
+    $('dnum').replaceChildren('Број на нарачка: ', el('b', { textContent: o.no }), '. ',
+      el('a', { href: '#naracka', textContent: 'Следи ја тука', style: 'text-decoration:underline;text-underline-offset:4px', onclick() { $('cart').close(); } }));
+  };
+
+  function track(o) {
+    const box = $('tb');
+    if (!o) {
+      const no = el('input', { inputMode: 'numeric', maxLength: 6, autocomplete: 'off' }), tel = el('input', { inputMode: 'numeric', maxLength: 4, autocomplete: 'off' });
+      const msg = el('p', { className: 'err' }); msg.setAttribute('role', 'alert');
+      return box.replaceChildren(el('div', { className: 'ab' },
+        el('p', { textContent: 'Внеси го бројот на нарачката и последните 4 цифри од телефонот со кој нарача.' }),
+        el('form', { style: 'display:grid;gap:14px', noValidate: true, onsubmit(e) {
+          e.preventDefault();
+          const hit = [...orders, sample].find(x => String(x.no) === digits(no.value) && digits(x.tel).slice(-4) === digits(tel.value));
+          if (hit) return track(hit);
+          msg.textContent = 'Не најдовме таква нарачка. Провери ги двата броја.'; no.focus();
+        } }, el('label', {}, 'Број на нарачка', no), el('label', {}, 'Последни 4 цифри од телефонот', tel), msg, el('button', { className: 'go', textContent: 'Прикажи' })),
+        el('p', { className: 'note', textContent: 'За пример внеси број 1024 и цифри 5123.' }),
+        el('button', { className: 'lk', textContent: 'Прикажи го примерот', onclick() { track(sample); } })));
+    }
+
+    const S = stages(o), now = o.at.length - 1, last = now === S.length - 1;
+    const list = el('ol', { className: 'tl' }, ...S.map(([name, text], i) => {
+      const li = el('li', { className: i < now || last ? 'ok' : i === now ? 'now' : '' },
+        el('b', { textContent: name }), i <= now ? el('span', { className: 'mute', textContent: day(o.at[i]) }) : '', i === now ? el('p', { textContent: text }) : '');
+      if (i === now) li.setAttribute('aria-current', 'step');
+      return li;
+    }));
+    const text = `Намести: нарачката ${o.no} е во чекор „${S[now][0]}“. ${S[now][1]}`;
+    const move = step => { step > 0 ? o.at.push(new Date()) : o.at.pop(); profile(); track(o); };
+
+    box.replaceChildren(el('div', { className: 'tg' },
+      el('div', { className: 'ab wide' },
+        el('div', { className: 'th2' }, el('h2', { textContent: `Нарачка ${o.no}` }), el('span', { className: 'st', textContent: S[now][0] })),
+        el('p', { textContent: o.items.join(', ') }),
+        el('p', { className: 'mute', textContent: `${last ? 'Вкупно' : 'При достава плаќаш'} ${o.total}, ${o.city}` }),
+        list,
+        el('button', { className: 'lk', textContent: 'Следи друга нарачка', onclick() { track(null); } })),
+      el('aside', { className: 'ab sel' },
+        el('p', { className: 'note', textContent: 'Само за приказ: ова го гледа продавачот, не купувачот.' }),
+        el('h3', { textContent: 'Смени статус' }),
+        el('button', { className: 'go', disabled: last, textContent: last ? 'Нарачката е завршена' : `Означи: ${S[now + 1][0]}`, onclick() { move(1); } }),
+        now ? el('button', { className: 'lk', textContent: 'Врати чекор назад', onclick() { move(-1); } }) : '',
+        el('h3', { textContent: 'Порака до купувачот' }),
+        el('p', { className: 'pm', textContent: text }),
+        el('a', { className: 'go o', href: `viber://forward?text=${encodeURIComponent(text)}`, textContent: 'Прати на Viber' }))));
+  }
+  track(null);
   profile();
 
   /* ---------- Работно време, по скопско време ---------- */
@@ -72,6 +139,8 @@
   function answer(text) {
     const t = norm(text), city = Object.keys(Z).find(z => t.includes(norm(z).slice(0, 5)));
     if (/(\+?389|0)[\d\s/-]{8,}/.test(text)) return ['Благодарам. Во вистинската продавница продавач би ти се јавил на овој број. Ова е пример, па бројот не е испратен.'];
+    if (has(t, 'следи', 'статус', 'до каде', 'каде е') || (has(t, 'нарачк') && has(t, 'каде', 'кога', 'мојата'))) return ['Внеси го бројот на нарачката и ќе видиш во кој чекор е.', [['Следи нарачка', '#naracka']]];
+    if (has(t, 'како нарач', 'како да нарач')) return ['Додај производ во кошничката, внеси име, телефон и адреса и потврди. Потоа ти се јавуваме за термин.', [['Помош', '#pomos']]];
     if (has(t, 'продавач', 'човек', 'оператор', 'јавете', 'повик')) return ['Остави телефонски број тука и продавач ќе ти се јави во работно време.', [['Сите начини за контакт', '#kontakt']]];
     if (has(t, 'врат', 'враќ', 'рекламац', 'замен', 'гаранц')) return ['Можеш да се предомислиш во рок од 14 дена од приемот. За недостатоци одговараме 2 години.', [['Враќање и рекламации', '#vrakanje']]];
     if (has(t, 'монтаж', 'склоп')) return ['Монтажата е по избор. Цената пишува кај секој производ, а ја додаваш во кошничката.'];
