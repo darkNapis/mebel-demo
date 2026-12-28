@@ -2,8 +2,8 @@
 <html lang="mk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>Намести продавница</title>
 <meta name="claude:search" content="Продавница за мебел „Намести“, преглед. 14 производи со филтер, кошничка, достава по град и плаќање готово или на сметка. Нарачките се пробни. Furniture web shop preview with cart, checkout and test orders.">
-<link rel="stylesheet" href="a/Strana.6cF__Bqa.css"></head><body>
-<script src="strani.js?v=my7tbou4"></script><script src="naracki.js?v=my7tbou4"></script>
+<link rel="stylesheet" href="a/Strana.BfijU1ck.css"></head><body>
+<script src="strani.js?v=my7ui0aw"></script><script src="naracki.js?v=my7ui0aw"></script>
 <script>
 {
 // Секоја страница ги става своите слушачи на window, па се тргаат кога се менува страницата.
@@ -11,12 +11,13 @@ let slusaci=[],br=0;const add=window.addEventListener.bind(window),pravFetch=win
 window.addEventListener=(t,f,o)=>{slusaci.push([t,f,o]);add(t,f,o)};
 window.fetch=(u,i)=>u==='/api/naracka'?window.primi(new Request('https://pregled.invalid/api/naracka',i),{}):pravFetch(u,i);
 const ime=p=>p==='/'?'pocetna':p.replace(/^\/|\/$/g,'').replaceAll('/','-'),PO=Object.fromEntries(Object.keys(STRANI).map(p=>[ime(p),p]));
+window.namestiAdresa=p=>location.origin+location.pathname+'#'+ime(p);
 let sega='',klik=false,kade='';const mesta={};history.scrollRestoration='manual';
 const pat=async()=>{
   const h=location.hash.slice(1),p=PO[h]||'/',nova=p!==sega;
   if(nova){
     mesta[kade]=scrollY;sega=p;for(const s of slusaci)window.removeEventListener(...s);slusaci=[];
-    const s=STRANI[p];document.title=s.naslov;document.body.innerHTML=s.telo.replace(/a\/[\w.-]+\.(webp|jpg)/g,f=>SLIKI[f]||f);br++;
+    const s=STRANI[p];document.title=s.naslov;document.body.className='';document.body.innerHTML=s.telo.replace(/a\/[\w.-]+\.(webp|jpg)/g,f=>SLIKI[f]||f);br++;
     for(const src of s.skripti){if(sega!==p)return;await import('./'+src+'?n='+br).catch(e=>console.error(e))}
   }
   if(sega!==p)return;

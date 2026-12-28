@@ -1,1 +1,0 @@
-import{t}from"./kosnicka.Dq92bNdJ.js";var e=()=>{document.getElementById(`broj`).textContent=String(t().reduce((t,e)=>t+e.kolicina,0))};e(),addEventListener(`kosnicka`,e),addEventListener(`storage`,e),addEventListener(`pageshow`,e);
