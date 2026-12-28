@@ -1,8 +1,15 @@
 // Движење за Намести: Lenis (мазно скролање) + GSAP ScrollTrigger.
 // Продавницата работи и без оваа датотека. Со неа се поврзува само преку window.namesti.
-(() => {
+(async () => {
   const root = document.documentElement, $ = id => document.getElementById(id);
   const ready = () => root.classList.remove('mo');
+  // Ако CDN е недостапен, се вчитува истата верзија од vendor/.
+  const load = src => new Promise(done => {
+    document.head.append(Object.assign(document.createElement('script'), { src, onload: done, onerror: done }));
+  });
+  if (!window.Lenis) await load('vendor/lenis.min.js');
+  if (!window.gsap) await load('vendor/gsap.min.js');
+  if (!window.ScrollTrigger) await load('vendor/ScrollTrigger.min.js');
   if (!window.gsap || !window.ScrollTrigger || !window.Lenis || !window.namesti) return ready();
 
   gsap.registerPlugin(ScrollTrigger);
